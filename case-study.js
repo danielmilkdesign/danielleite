@@ -1,22 +1,31 @@
 // Case Study Interactive Features & Menu
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile Menu Toggle
+  // Keep the mobile overlay out of the focus order until it opens.
   const menuBtn = document.getElementById('menu-toggle-btn');
   const menu = document.getElementById('main-menu');
   if (menuBtn && menu) {
+    function setMenuOpen(open) {
+      menu.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      menu.inert = !open;
+      menu.setAttribute('aria-hidden', String(!open));
+      menuBtn.setAttribute('aria-expanded', String(open));
+    }
+
     menuBtn.addEventListener('click', () => {
-      const isOpen = menu.classList.toggle('open');
-      document.body.classList.toggle('menu-open', isOpen);
-      menu.setAttribute('aria-hidden', !isOpen);
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      const open = menu.inert;
+      setMenuOpen(open);
+      if (open) menu.querySelector('a')?.focus();
     });
-    menu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        menu.classList.remove('open');
-        document.body.classList.remove('menu-open');
-        menu.setAttribute('aria-hidden', 'true');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menu.inert) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+    matchMedia('(min-width: 960px)').addEventListener('change', event => {
+      if (event.matches) setMenuOpen(false);
     });
   }
 

@@ -79,14 +79,14 @@
         </nav>
 
         <!-- Mobile Hamburger Button -->
-        <button class="menu-btn" aria-label="Abrir menu de navegação" id="menu-toggle-btn">
+        <button class="menu-btn" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir menu de navegação" id="menu-toggle-btn">
             <span class="mono">MENU</span>
             <span class="menu-icon"><i></i><i></i></span>
         </button>
     </header>
 
     <!-- Fullscreen Sliding Mobile Menu -->
-    <div class="menu" id="main-menu" aria-hidden="true">
+    <div class="menu" id="main-menu" aria-hidden="true" inert>
         <nav>
             <a href="index.html#work"><span class="menu-num">01</span> WORK</a>
             <a href="index.html#thinking"><span class="menu-num">02</span> THINKING</a>
@@ -317,67 +317,51 @@
             </div>
         </section>
 
-        <!-- Related Cases ("Veja Também") -->
-        <section class="case-section" style="padding-bottom: 20px;">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
-                <h3 style="font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; color: #fff;">Veja Também</h3>
-                <span class="mono" style="font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em;">CASES SELECIONADOS</span>
+    </main>
+
+    <footer class="case-ending">
+        <section class="case-related" aria-labelledby="case-related-heading">
+            <div class="case-related-heading">
+                <h2 id="case-related-heading">Veja Também</h2>
+                <span class="mono">CASES SELECIONADOS</span>
             </div>
-
             <div class="case-related-grid">
-                <!-- Case: Diário de Bordo -->
-                <a href="diario-edb.html" class="case-related-card">
-                    <div class="case-related-img">
-                        <img src="assets/HORUZ.webp" alt="Diário de Bordo Aeronáutico Hóruz eDB" loading="lazy" decoding="async">
-                    </div>
-                    <div class="case-related-info">
-                        <span class="case-related-tag mono">UX/UI & AERONÁUTICA</span>
-                        <h4 class="case-related-title">Diário de Bordo Aeronáutico (Hóruz eDB)</h4>
-                    </div>
-                </a>
-
-                <!-- Case: Pet Plant App -->
-                <a href="petplant.html" class="case-related-card">
-                    <div class="case-related-img">
-                        <img src="assets/MOCK PET PLANT.webp" alt="Pet Plant App" loading="lazy" decoding="async">
-                    </div>
-                    <div class="case-related-info">
-                        <span class="case-related-tag mono">PRODUCT DESIGN & IOT</span>
-                        <h4 class="case-related-title">Pet Plant App – UX Botânica</h4>
-                    </div>
-                </a>
-
-                <!-- Case: Kintaw Kids -->
-                <a href="kintaw.html" class="case-related-card">
-                    <div class="case-related-img">
-                        <img src="assets/kintaw-cover.webp" alt="Kintaw Kids - Marketplace Hiperlocal Infantil" loading="lazy" decoding="async">
-                    </div>
-                    <div class="case-related-info">
-                        <span class="case-related-tag mono">PRODUCT DESIGN & MARKETPLACE</span>
-                        <h4 class="case-related-title">Kintaw Kids – O Mundo Começa Perto</h4>
-                    </div>
-                </a>
+            <a href="diario-edb.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/HORUZ.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">UX/UI &amp; Aeronáutica</span>
+                    <strong class="case-related-title">Diário de Bordo Aeronáutico (Hóruz eDB)</strong>
+                </div>
+            </a>
+            <a href="petplant.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/MOCK%20PET%20PLANT.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">Product Design &amp; IoT</span>
+                    <strong class="case-related-title">Pet Plant App – UX Botânica</strong>
+                </div>
+            </a>
+            <a href="kintaw.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/kintaw-cover.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">Product Design &amp; Marketplace</span>
+                    <strong class="case-related-title">Kintaw Kids – O Mundo Começa Perto</strong>
+                </div>
+            </a>
             </div>
         </section>
-
-        <!-- Footer Navigation CTA -->
-        <div class="case-footer-nav">
-            <a href="index.html#work" class="edge-glow-btn group">
+        <nav class="case-footer-nav" aria-label="Navegação entre cases">
+            <a href="index.html#work" class="edge-glow-btn">
                 <span class="edge-glow-inner">
-                    <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
                     <span>Voltar ao Portfólio</span>
                 </span>
             </a>
-
             <a href="diario-edb.html" class="next-project-card">
                 <span class="next-project-label mono">PRÓXIMO CASE</span>
-                <span class="next-project-title">
-                    Diário de Bordo Aeronáutico <span class="arrow">→</span>
-                </span>
+                <span class="next-project-title">Diário de Bordo Aeronáutico <span class="arrow" aria-hidden="true">→</span></span>
             </a>
-        </div>
-
-    </main>
+        </nav>
+    </footer>
 
 
     <script src="script.js"></script>

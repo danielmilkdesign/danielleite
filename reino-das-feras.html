@@ -80,14 +80,14 @@
         </nav>
 
         <!-- Mobile Hamburger Button -->
-        <button class="menu-btn" aria-label="Abrir menu de navegação" id="menu-toggle-btn">
+        <button class="menu-btn" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir menu de navegação" id="menu-toggle-btn">
             <span class="mono">MENU</span>
             <span class="menu-icon"><i></i><i></i></span>
         </button>
     </header>
 
     <!-- Fullscreen Sliding Mobile Menu -->
-    <div class="menu" id="main-menu" aria-hidden="true">
+    <div class="menu" id="main-menu" aria-hidden="true" inert>
         <nav>
             <a href="index.html#work"><span class="menu-num">01</span> WORK</a>
             <a href="index.html#thinking"><span class="menu-num">02</span> THINKING</a>
@@ -424,75 +424,52 @@
             </div>
         </section>
 
-        <!-- Related Cases ("Veja Também") -->
-        <section class="case-section" style="padding-bottom: 20px;">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
-                <h3 style="font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; color: #fff;">Veja Também</h3>
-                <span class="mono" style="font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em;">CASES SELECIONADOS</span>
-            </div>
-
-            <div class="case-related-grid">
-                <!-- Case: RecruiterSys -->
-                <a href="recruitersys.html" class="case-related-card">
-                    <div class="case-related-img">
-                        <img src="assets/CAPA RECRUITER.webp" alt="RecruiterSys" loading="lazy" decoding="async">
-                    </div>
-                    <div class="case-related-info">
-                        <span class="case-related-tag mono">ATS B2B & HR TECH</span>
-                        <h4 class="case-related-title">RecruiterSys – Ecossistema Tech</h4>
-                    </div>
-                </a>
-
-                <!-- Case: Diário de Bordo -->
-                <a href="diario-edb.html" class="case-related-card">
-                    <div class="case-related-img">
-                        <img src="assets/HORUZ.webp" alt="Diário de Bordo Aeronáutico Hóruz eDB" loading="lazy" decoding="async">
-                    </div>
-                    <div class="case-related-info">
-                        <span class="case-related-tag mono">UX/UI & AERONÁUTICA</span>
-                        <h4 class="case-related-title">Diário de Bordo Aeronáutico (Hóruz eDB)</h4>
-                    </div>
-                </a>
-
-                <!-- Case: VentHome -->
-                <a href="ventihome.html" class="case-related-card">
-                    <div class="case-related-img">
-                        <img src="assets/VENTIHOME.webp" alt="VentHome" loading="lazy" decoding="async">
-                    </div>
-                    <div class="case-related-info">
-                        <span class="case-related-tag mono">UX/UI & HARDWARE IOT</span>
-                        <h4 class="case-related-title">VentHome – Além do Vento</h4>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- Footer Navigation CTA -->
-        <div class="case-footer-nav">
-            <a href="ventihome.html" class="edge-glow-btn group">
-                <span class="edge-glow-inner">
-                    <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
-                    <span>Case Anterior: VentHome</span>
-                </span>
-            </a>
-
-            <a href="kintaw.html" class="next-project-card">
-                <span class="next-project-label mono">PRÓXIMO CASE</span>
-                <span class="next-project-title">
-                    Kintaw Kids – Ecossistema Infantil <span class="arrow">→</span>
-                </span>
-            </a>
-        </div>
-
     </main>
 
-    <footer class="container" style="padding-block: 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-        <div class="logo-wrap">
-            <img src="LOGO-DL.svg" alt="Daniel Leite" style="height: 22px; width: auto;">
-        </div>
-        <div class="mono" style="color: var(--muted); font-size: 0.72rem;">&copy; 2026 DANIEL LEITE — SENIOR PRODUCT DESIGNER &amp; DESIGN ENGINEER</div>
-        <div><a href="#" class="mono" style="color: var(--accent); font-size: 0.72rem; text-decoration: none;">VOLTAR AO TOPO ↑</a></div>
+    <footer class="case-ending">
+        <section class="case-related" aria-labelledby="case-related-heading">
+            <div class="case-related-heading">
+                <h2 id="case-related-heading">Veja Também</h2>
+                <span class="mono">CASES SELECIONADOS</span>
+            </div>
+            <div class="case-related-grid">
+            <a href="vibe-os.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/vibe-os-cover.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">CRM B2B &amp; Design Engineering</span>
+                    <strong class="case-related-title">VIBE OS</strong>
+                </div>
+            </a>
+            <a href="recruitersys.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/CAPA%20RECRUITER.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">ATS B2B &amp; HR Tech</span>
+                    <strong class="case-related-title">RecruiterSys – Ecossistema Tech</strong>
+                </div>
+            </a>
+            <a href="kintaw.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/kintaw-cover.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">Product Design &amp; Marketplace</span>
+                    <strong class="case-related-title">Kintaw Kids – O Mundo Começa Perto</strong>
+                </div>
+            </a>
+            </div>
+        </section>
+        <nav class="case-footer-nav" aria-label="Navegação entre cases">
+            <a href="index.html#work" class="edge-glow-btn">
+                <span class="edge-glow-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+                    <span>Voltar ao Portfólio</span>
+                </span>
+            </a>
+            <a href="vibe-os.html" class="next-project-card">
+                <span class="next-project-label mono">PRÓXIMO CASE</span>
+                <span class="next-project-title">VIBE OS <span class="arrow" aria-hidden="true">→</span></span>
+            </a>
+        </nav>
     </footer>
+
 
     <!-- Flow Diagram Fullscreen Lightbox Modal -->
     <div id="flow-modal" class="flow-modal" aria-hidden="true" role="dialog" aria-label="Visualizador do fluxo em alta resolução">

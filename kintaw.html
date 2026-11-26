@@ -63,7 +63,7 @@
         </button>
     </header>
 
-    <div class="menu" id="main-menu" aria-hidden="true">
+    <div class="menu" id="main-menu" aria-hidden="true" inert>
         <nav aria-label="Navegação mobile">
             <a href="index.html#work"><span class="menu-num">01</span> WORK</a>
             <a href="index.html#thinking"><span class="menu-num">02</span> THINKING</a>
@@ -453,9 +453,48 @@
   </main>
 
 
-    <footer class="case-footer-nav kintaw-portfolio-nav">
-        <a href="index.html#work" class="edge-glow-btn"><span class="edge-glow-inner"><svg class="kintaw-footer-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg><span>Voltar ao Portfólio</span></span></a>
-        <a href="recruitersys.html" class="next-project-card"><span class="next-project-label mono">PRÓXIMO CASE</span><span class="next-project-title">RecruiterSys <span class="arrow">→</span></span></a>
+    <footer class="case-ending">
+        <section class="case-related" aria-labelledby="case-related-heading">
+            <div class="case-related-heading">
+                <h2 id="case-related-heading">Veja Também</h2>
+                <span class="mono">CASES SELECIONADOS</span>
+            </div>
+            <div class="case-related-grid">
+            <a href="recruitersys.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/CAPA%20RECRUITER.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">ATS B2B &amp; HR Tech</span>
+                    <strong class="case-related-title">RecruiterSys – Ecossistema Tech</strong>
+                </div>
+            </a>
+            <a href="vibe-os.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/vibe-os-cover.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">CRM B2B &amp; Design Engineering</span>
+                    <strong class="case-related-title">VIBE OS</strong>
+                </div>
+            </a>
+            <a href="petplant.html" class="case-related-card">
+                <div class="case-related-img"><img src="assets/MOCK%20PET%20PLANT.webp" alt="" loading="lazy" decoding="async"></div>
+                <div class="case-related-info">
+                    <span class="case-related-tag mono">Product Design &amp; IoT</span>
+                    <strong class="case-related-title">Pet Plant App – UX Botânica</strong>
+                </div>
+            </a>
+            </div>
+        </section>
+        <nav class="case-footer-nav" aria-label="Navegação entre cases">
+            <a href="index.html#work" class="edge-glow-btn">
+                <span class="edge-glow-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+                    <span>Voltar ao Portfólio</span>
+                </span>
+            </a>
+            <a href="recruitersys.html" class="next-project-card">
+                <span class="next-project-label mono">PRÓXIMO CASE</span>
+                <span class="next-project-title">RecruiterSys <span class="arrow" aria-hidden="true">→</span></span>
+            </a>
+        </nav>
     </footer>
 
     <script src="script.js"></script>

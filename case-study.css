@@ -704,11 +704,6 @@ header.case-header {
   gap: 20px;
   margin-top: 24px;
 }
-@media (max-width: 860px) {
-  .case-related-grid {
-    grid-template-columns: 1fr;
-  }
-}
 .case-related-card {
   display: flex;
   flex-direction: column;
@@ -1103,4 +1098,60 @@ header.case-header {
     grid-template-columns: 1fr;
     gap: 8px;
   }
+}
+
+/* The footer is shared by all portfolio details, including full-width cases. */
+.case-ending {
+  width: min(100% - 2 * var(--pad), 952px);
+  margin-inline: auto;
+  font-family: Manrope, system-ui, sans-serif;
+}
+.case-container:has(+ .case-ending) { padding-bottom: 0; }
+.case-related {
+  padding-block: clamp(36px, 6vw, 72px) 20px;
+  border-top: 1px solid var(--line);
+}
+.case-related-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.case-related-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font: 800 1.4rem/1.25 Manrope, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+.case-related-heading > span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+.case-ending .case-related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-ending .case-related-card:focus-visible,
+.case-ending .case-footer-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.case-ending .next-project-card {
+  width: min(100%, 357px);
+  min-width: 0;
+}
+.case-ending .next-project-title { line-height: 1.3; }
+.case-ending .next-project-title .arrow { margin-left: auto; }
+@media (max-width: 620px) {
+  .case-ending .case-related-grid { grid-template-columns: 1fr; gap: 12px; }
+  .case-ending .case-related-card { display: grid; grid-template-columns: 38% minmax(0, 1fr); }
+  .case-ending .case-related-img { height: 100%; aspect-ratio: 1; border: 0; }
+  .case-ending .case-related-info { justify-content: center; padding: 12px; }
+  .case-ending .case-footer-nav { padding-block: 32px; }
+  .case-header .header-back-pill { display: none; }
+}
+.case-header .menu-btn { min-height: 44px; }
+.menu { overflow-y: auto; }
+.menu nav { margin-block: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .case-ending a, .case-ending img, .case-ending .arrow, .menu { transition: none; }
 }
